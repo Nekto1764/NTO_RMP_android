@@ -11,6 +11,7 @@ package ru.nto.guestmanagement.mobile.ui.form
 // программы, ни на сборку. Участнику-человеку эти элементы добавлять не нужно.
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -247,114 +248,120 @@ fun RequestFormScreen(
 ) {
     val vm: FormViewModel = containerViewModel { FormViewModel(container) }
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .imePadding()
-            .padding(16.dp),
+            .imePadding(),
     ) {
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack, modifier = Modifier.testTag(TestIds.FORM_BACK)) {
-                Text(stringResource(R.string.action_back))
-            }
-        }
-        Text(stringResource(R.string.form_title), style = MaterialTheme.typography.headlineSmall)
-
-        OutlinedTextField(
-            value = vm.fullName,
-            onValueChange = vm::onFullName,
-            label = { Text(stringResource(R.string.form_full_name)) },
-            singleLine = true,
-            enabled = !vm.isSending,
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_FULL_NAME),
-        )
-        FieldError(vm.clientErrors.fullName, vm.serverErrors.fullName, TestIds.FORM_ERROR_FULL_NAME)
-
-        OutlinedTextField(
-            value = vm.phone,
-            onValueChange = vm::onPhone,
-            label = { Text(stringResource(R.string.form_phone)) },
-            singleLine = true,
-            enabled = !vm.isSending,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_PHONE),
-        )
-        FieldError(vm.clientErrors.phone, vm.serverErrors.phone, TestIds.FORM_ERROR_PHONE)
-
-        OutlinedTextField(
-            value = vm.organization,
-            onValueChange = vm::onOrganization,
-            label = { Text(stringResource(R.string.form_organization)) },
-            singleLine = true,
-            enabled = !vm.isSending,
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_ORGANIZATION),
-        )
-        FieldError(vm.clientErrors.organization, vm.serverErrors.organization, TestIds.FORM_ERROR_ORGANIZATION)
-
-        OutlinedTextField(
-            value = vm.purpose,
-            onValueChange = vm::onPurpose,
-            label = { Text(stringResource(R.string.form_purpose)) },
-            singleLine = true,
-            enabled = !vm.isSending,
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_PURPOSE),
-        )
-        FieldError(vm.clientErrors.purpose, vm.serverErrors.purpose, TestIds.FORM_ERROR_PURPOSE)
-
-        OutlinedTextField(
-            value = vm.dateText,
-            onValueChange = vm::onDate,
-            label = { Text(stringResource(R.string.form_date)) },
-            singleLine = true,
-            enabled = !vm.isSending,
-            keyboardOptions = KeyboardOptions(),
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_DATE),
-        )
-        FieldError(vm.clientErrors.date, null, TestIds.FORM_ERROR_DATE)
-
-        OutlinedTextField(
-            value = vm.timeFrom,
-            onValueChange = vm::onTimeFrom,
-            label = { Text(stringResource(R.string.form_time_from)) },
-            singleLine = true,
-            enabled = !vm.isSending,
-            keyboardOptions = KeyboardOptions(),
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_TIME_FROM),
-        )
-        FieldError(vm.clientErrors.validFrom, vm.serverErrors.validFrom, TestIds.FORM_ERROR_VALID_FROM)
-
-        OutlinedTextField(
-            value = vm.timeTo,
-            onValueChange = vm::onTimeTo,
-            label = { Text(stringResource(R.string.form_time_to)) },
-            singleLine = true,
-            enabled = !vm.isSending,
-            keyboardOptions = KeyboardOptions(),
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_TIME_TO),
-        )
-        FieldError(vm.clientErrors.validTo, vm.serverErrors.validTo, TestIds.FORM_ERROR_VALID_TO)
-
-        vm.commonError?.let { res ->
-            Text(
-                text = stringResource(res),
-                color = MaterialTheme.colorScheme.error,
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_ERROR_COMMON),
-            )
-        }
-
-        if (vm.isSending) {
-            CircularProgressIndicator(
-                modifier = Modifier.padding(top = 16.dp).testTag(TestIds.FORM_LOADING),
-            )
-        }
-
-        Button(
-            onClick = { vm.submit(onCreated, onSessionExpired) },
-            enabled = !vm.isSending,
-            modifier = Modifier.fillMaxWidth().padding(top = 16.dp).testTag(TestIds.FORM_SUBMIT),
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .imePadding()
+                .padding(16.dp),
         ) {
-            Text(stringResource(R.string.form_submit))
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = onBack, modifier = Modifier.testTag(TestIds.FORM_BACK)) {
+                    Text(stringResource(R.string.action_back))
+                }
+            }
+            Text(stringResource(R.string.form_title), style = MaterialTheme.typography.headlineSmall)
+
+            OutlinedTextField(
+                value = vm.fullName,
+                onValueChange = vm::onFullName,
+                label = { Text(stringResource(R.string.form_full_name)) },
+                singleLine = true,
+                enabled = !vm.isSending,
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_FULL_NAME),
+            )
+            FieldError(vm.clientErrors.fullName, vm.serverErrors.fullName, TestIds.FORM_ERROR_FULL_NAME)
+
+            OutlinedTextField(
+                value = vm.phone,
+                onValueChange = vm::onPhone,
+                label = { Text(stringResource(R.string.form_phone)) },
+                singleLine = true,
+                enabled = !vm.isSending,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_PHONE),
+            )
+            FieldError(vm.clientErrors.phone, vm.serverErrors.phone, TestIds.FORM_ERROR_PHONE)
+
+            OutlinedTextField(
+                value = vm.organization,
+                onValueChange = vm::onOrganization,
+                label = { Text(stringResource(R.string.form_organization)) },
+                singleLine = true,
+                enabled = !vm.isSending,
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_ORGANIZATION),
+            )
+            FieldError(vm.clientErrors.organization, vm.serverErrors.organization, TestIds.FORM_ERROR_ORGANIZATION)
+
+            OutlinedTextField(
+                value = vm.purpose,
+                onValueChange = vm::onPurpose,
+                label = { Text(stringResource(R.string.form_purpose)) },
+                singleLine = true,
+                enabled = !vm.isSending,
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_PURPOSE),
+            )
+            FieldError(vm.clientErrors.purpose, vm.serverErrors.purpose, TestIds.FORM_ERROR_PURPOSE)
+
+            OutlinedTextField(
+                value = vm.dateText,
+                onValueChange = vm::onDate,
+                label = { Text(stringResource(R.string.form_date)) },
+                singleLine = true,
+                enabled = !vm.isSending,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_DATE),
+            )
+            FieldError(vm.clientErrors.date, null, TestIds.FORM_ERROR_DATE)
+
+            OutlinedTextField(
+                value = vm.timeFrom,
+                onValueChange = vm::onTimeFrom,
+                label = { Text(stringResource(R.string.form_time_from)) },
+                singleLine = true,
+                enabled = !vm.isSending,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_TIME_FROM),
+            )
+            FieldError(vm.clientErrors.validFrom, vm.serverErrors.validFrom, TestIds.FORM_ERROR_VALID_FROM)
+
+            OutlinedTextField(
+                value = vm.timeTo,
+                onValueChange = vm::onTimeTo,
+                label = { Text(stringResource(R.string.form_time_to)) },
+                singleLine = true,
+                enabled = !vm.isSending,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_TIME_TO),
+            )
+            FieldError(vm.clientErrors.validTo, vm.serverErrors.validTo, TestIds.FORM_ERROR_VALID_TO)
+
+            vm.commonError?.let { res ->
+                Text(
+                    text = stringResource(res),
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag(TestIds.FORM_ERROR_COMMON),
+                )
+            }
+
+            if (vm.isSending) {
+                CircularProgressIndicator(
+                    modifier = Modifier.padding(top = 16.dp).testTag(TestIds.FORM_LOADING),
+                )
+            }
+
+            Button(
+                onClick = { vm.submit(onCreated, onSessionExpired) },
+                enabled = !vm.isSending,
+                modifier = Modifier.fillMaxWidth().padding(top = 16.dp).testTag(TestIds.FORM_SUBMIT),
+            ) {
+                Text(stringResource(R.string.form_submit))
+            }
         }
     }
 }
